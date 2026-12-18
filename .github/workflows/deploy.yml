@@ -8,7 +8,7 @@ on:
   workflow_dispatch:            # Manual trigger for hotfixes
 
 env:
-  TF_DIR: infra
+  TF_DIR: infra_hetzner_legacy
   # Providers are kept between runs so a GitHub outage cannot block a deploy.
   TF_PLUGIN_CACHE_DIR: /home/runner/.terraform.d/plugin-cache
 
@@ -34,7 +34,7 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: ${{ env.TF_PLUGIN_CACHE_DIR }}
-          key: terraform-providers-${{ runner.os }}-${{ hashFiles('infra/.terraform.lock.hcl') }}
+          key: terraform-providers-${{ runner.os }}-${{ hashFiles('infra_hetzner_legacy/.terraform.lock.hcl') }}
 
       - name: Create plugin cache directory
         run: mkdir -p "$TF_PLUGIN_CACHE_DIR"
@@ -60,7 +60,7 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: ${{ env.TF_PLUGIN_CACHE_DIR }}
-          key: terraform-providers-${{ runner.os }}-${{ hashFiles('infra/.terraform.lock.hcl') }}
+          key: terraform-providers-${{ runner.os }}-${{ hashFiles('infra_hetzner_legacy/.terraform.lock.hcl') }}
 
       - name: Terraform Plan
         id: plan
@@ -123,7 +123,7 @@ jobs:
             --exclude='apps/web/build'
             --exclude='apps/web/.svelte-kit'
             --exclude='apps/api/dist'
-            --exclude='infra'
+            --exclude='infra_hetzner_legacy' --exclude='infra_on-prem'
           path: ./
           remote_path: /opt/fbt/
           remote_host: ${{ steps.tf.outputs.ip }}

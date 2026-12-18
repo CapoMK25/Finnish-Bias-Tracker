@@ -1,0 +1,67 @@
+#cloud-config
+# Applied to the on-prem Lian-Li box (Ubuntu Server 24.04 LTS, Ryzen 5 5600 / RTX 3080 / 32 GB)
+# via the NoCloud seed written by server.tf.
+package_update: true
+package_upgrade: true
+
+packages:
+  - ca-certificates
+  - curl
+  - gnupg
+  - jq
+  - ufw
+  - fail2ban
+  - unattended-upgrades
+  - postgresql-client  # psql for debugging, not the server
+  - build-essential
+
+# Non-root deploy user (better than running compose as root)
+users:
+  - default
+  - name: deploy
+    shell: /bin/bash
+    groups: [sudo]
+    sudo: ALL=(ALL) NOPASSWD:ALL
+    ssh_authorized_keys:
+      - ${ssh_public_key}
+
+runcmd:
+  # Docker CE (official repo)
+  - install -m 0755 -d /etc/apt/keyrings
+  - curl -fsSL https://download.docker.com/linux/ubuntu/gpg | gpg --dearmor --yes -o /etc/apt/keyrings/docker.gpg
+  - chmod a+r /etc/apt/keyrings/docker.gpg
+  - |
+    echo \
+      "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/ubuntu \
+      $(. /etc/os-release && echo "$VERSION_CODENAME") stable" | \
+      tee /etc/apt/sources.list.d/docker.list > /dev/null
+  - apt-get update
+  - apt-get install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+  - systemctl enable --now docker
+  - usermod -aG docker deploy
+
+%{ if enable_gpu ~}
+  # NVIDIA driver + container toolkit for the RTX 3080 (a reboot is needed once after first install)
+  - apt-get install -y ${nvidia_driver}
+  - curl -fsSL https://nvidia.github.io/libnvidia-container/gpgkey | gpg --dearmor --yes -o /etc/apt/keyrings/nvidia-container-toolkit.gpg
+  - curl -s -L https://nvidia.github.io/libnvidia-container/stable/deb/nvidia-container-toolkit.list | sed 's#deb https://#deb [signed-by=/etc/apt/keyrings/nvidia-container-toolkit.gpg] https://#g' > /etc/apt/sources.list.d/nvidia-container-toolkit.list
+  - apt-get update
+  - apt-get install -y nvidia-container-toolkit
+  - nvidia-ctk runtime configure --runtime=docker
+  - systemctl restart docker
+%{ endif ~}
+
+  # OS-level firewall (the only firewall on-prem besides your router)
+  - ufw default deny incoming
+  - ufw default allow outgoing
+  - ufw allow from ${lan_cidr} to any port 22 proto tcp
+  - ufw allow http
+  - ufw allow https
+  - ufw --force enable
+
+  # App directory
+  - mkdir -p ${app_dir}
+  - chmod 755 ${app_dir}
+  - chown -R deploy:deploy ${app_dir}
+
+final_message: "FBT on-prem setup complete!"

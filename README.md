@@ -164,7 +164,8 @@ Finnish-Bias-Tracker/
 │   ├── roadmap.md      # Development milestones
 │   ├── architecture.md # System architecture decisions
 │   └── screenshots/    # Documentation imagery
-├── infra/              # Production infrastructure as code (M6)
+├── infra_on-prem/      # Terraform for the on-prem Lian-Li server (Ryzen 5 5600, RTX 3080, 32 GB)
+├── infra_hetzner_legacy/ # Legacy Hetzner Cloud Terraform (kept for reference)
 ├── docker-compose.dev.yml
 └── .github/workflows/  # CI/CD
 

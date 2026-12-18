@@ -3,19 +3,21 @@ node_modules
 .vscode
 
 # ==============================================================================
-# Terraform Gitignore (Scoped to infra/terraform/)
+# Terraform Gitignore (infra_hetzner_legacy/ and infra_on-prem/)
 # ==============================================================================
 
 # Ignore the local hidden directory populated by 'terraform init'
-infra/.terraform/
+infra_hetzner_legacy/.terraform/
+infra_on-prem/.terraform/
 
 # Ignore local execution state logs and history files
-infra/terraform/*.tfstate
-infra/terraform/*.tfstate.*
+infra_on-prem/*.tfstate
+infra_on-prem/*.tfstate.*
+infra_on-prem/.rendered-cloud-init.yml
 
 # Ignore local variables configuration containing infrastructure configurations
-infra/terraform/terraform.tfvars
-infra/terraform/terraform.tfvars.json
+infra_on-prem/terraform.tfvars
+infra_on-prem/terraform.tfvars.json
 
 # Tokens and secrets
 api_token_hetzner.txt
