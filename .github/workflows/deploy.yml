@@ -32,7 +32,7 @@ jobs:
 
       - name: Restore Terraform providers
         id: tf-cache
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: ${{ env.TF_PLUGIN_CACHE_DIR }}
           key: terraform-providers-${{ runner.os }}-${{ hashFiles('TODO_INFRA_AWS_DIR/.terraform.lock.hcl') }}
@@ -58,7 +58,7 @@ jobs:
 
       - name: Save Terraform providers
         if: steps.tf-cache.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: ${{ env.TF_PLUGIN_CACHE_DIR }}
           key: terraform-providers-${{ runner.os }}-${{ hashFiles('TODO_INFRA_AWS_DIR/.terraform.lock.hcl') }}
