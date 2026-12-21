@@ -23,3 +23,6 @@ infra_on-prem/terraform.tfvars.json
 api_token_hetzner.txt
 api_key_mistral.txt
 gh_token.txt
+infra/*.tfstate
+infra/*.tfstate.*
+infra/.terraform/
