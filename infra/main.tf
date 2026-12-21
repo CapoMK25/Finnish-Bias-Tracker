@@ -1,11 +1,12 @@
 terraform {
-  cloud {
-    organization = "Finnish-Bias-Tracker"
-
-    workspaces {
-      name = "finnish-bias-tracker"
-    }
-  }
+  # This block is commented out since the project doesn't use Terraform Cloud
+  # cloud {
+  #   organization = "Finnish-Bias-Tracker"
+  #
+  #   workspaces {
+  #     name = "finnish-bias-tracker"
+  #   }
+  # }
 
   required_version = ">= 1.5"
 
