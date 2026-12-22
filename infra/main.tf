@@ -1,12 +1,11 @@
 terraform {
-  # This block is commented out since the project doesn't use Terraform Cloud
-  # cloud {
-  #   organization = "Finnish-Bias-Tracker"
-  #
-  #   workspaces {
-  #     name = "finnish-bias-tracker"
-  #   }
-  # }
+  backend "s3" {
+    bucket       = "fbt-tfstate-891377372625-eu-north-1"
+    key          = "infra/terraform.tfstate"
+    region       = "eu-north-1"
+    encrypt      = true
+    use_lockfile = true
+  }
 
   required_version = ">= 1.5"
 
