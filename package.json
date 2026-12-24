@@ -19,8 +19,8 @@
     "typecheck": "npm run typecheck --workspaces --if-present"
   },
   "devDependencies": {
-    "typescript": "^7.0.2",
-    "@types/node": "^26.6.4"
+    "typescript": "^7.1.2",
+    "@types/node": "^26.6.12"
   },
   "engines": {
     "node": ">=20.0.0"
