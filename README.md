@@ -1,5 +1,7 @@
 # Finnish Bias Tracker
 
+> **Archived project.** This repository and project are archived and no longer in active development. The code, documentation, and methodology are kept available as-is for reference and reuse; issues and pull requests are not being monitored or accepted. You are welcome to fork the project under the [AGPL-3.0 license](LICENSE).
+
 > Open-source bias detection for Finnish news media. Scores articles across the political spectrum, scores each one with a documented methodology, and makes the framing visible.
 
 [![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL%203.0-blue.svg)](https://www.gnu.org/licenses/agpl-3.0)
@@ -46,9 +48,7 @@ See the [methodology page](#TODO-add-link-after-deploy) for the full inventory w
 
 ## Status
 
-**Pre-alpha.** The methodology has known limitations: single-LLM scoring without inter-annotator agreement, English-language prompt scoring Finnish/Swedish content, quota-gated free-tier LLM operation, and small sample sizes early on. These are documented openly in the methodology page rather than hidden.
-
-If you're a Finnish journalist, media researcher, or computational linguist and you have feedback on the methodology or source classifications, opening an issue is the best contribution you can make right now.
+**Archived (previously pre-alpha).** Development has paused and this repository is archived. The methodology has known limitations: single-LLM scoring without inter-annotator agreement, English-language prompt scoring Finnish/Swedish content, quota-gated free-tier LLM operation, and small sample sizes early on. These are documented openly in the methodology page rather than hidden.
 
 ## License
 

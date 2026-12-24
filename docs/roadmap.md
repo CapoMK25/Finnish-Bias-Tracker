@@ -1,5 +1,7 @@
 # Roadmap
 
+> **Archived.** Development is paused and the project is archived. This roadmap is no longer being updated or pursued and is kept for reference.
+
 > Phased development plan. Each milestone is a shippable unit. Don't move to the next milestone until the previous one works end-to-end.
 
 ## M0: Foundation (Week 0 — current)
