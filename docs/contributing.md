@@ -1,5 +1,7 @@
 # Contributing
 
+> **Archived project.** Finnish Bias Tracker is no longer in active development and is not accepting contributions, issues, or pull requests. This guide is kept for historical reference; feel free to fork the repository under AGPL-3.0.
+
 Finnish Bias Tracker is open source under AGPL-3.0. This document describes how the project is built, the conventions in use, and the workflow for proposing changes.
 
 The project is currently maintained by one person ([@CapoMK25](https://github.com/CapoMK25)). External contributions are welcome but rare. This document exists to keep that consistent as the project grows.
